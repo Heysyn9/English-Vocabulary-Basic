@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vocabulary Trainer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div>
+          <h1>Vocabulary Trainer</h1>
+          <p>100 English words with Turkish meanings and example sentences</p>
+        </div>
+        <div class="header-badge">
+          <span>Data source:</span>
+          <strong>vocabulary.xlsx</strong>
+        </div>
+      </header>
+
+      <section class="controls">
+        <div class="control-group">
+          <label for="searchInput">Search</label>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search in English word, Turkish meaning or example..."
+          />
+        </div>
+
+        <div class="control-group">
+          <label for="levelFilter">Level</label>
+          <select id="levelFilter">
+            <option value="">All levels</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="typeFilter">Type</label>
+          <select id="typeFilter">
+            <option value="">All types</option>
+          </select>
+        </div>
+
+        <div class="control-group toggle-group">
+          <label class="toggle">
+            <input id="knownFilter" type="checkbox" />
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Show only unknown words</span>
+          </label>
+        </div>
+      </section>
+
+      <main class="layout">
+        <section class="panel list-panel">
+          <div class="panel-header">
+            <h2>Word list</h2>
+            <span id="listCount" class="muted"></span>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Word</th>
+                  <th>Type</th>
+                  <th>Level</th>
+                  <th>Turkish Meaning</th>
+                </tr>
+              </thead>
+              <tbody id="wordTableBody">
+                <!-- filled by JS -->
+              </tbody>
+            </table>
+          </div>
+          <p class="hint">
+            Click a row to focus that word in the flashcard on the right.
+          </p>
+        </section>
+
+        <section class="panel flashcard-panel">
+          <div class="panel-header">
+            <h2>Flashcards</h2>
+            <div class="progress">
+              <div class="progress-text">
+                <span id="progressLabel">0 / 0 known</span>
+                <span id="progressPercent" class="muted">0%</span>
+              </div>
+              <div class="progress-bar">
+                <div id="progressFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="flashcard" class="flashcard">
+            <div class="flashcard-word">
+              <span id="cardWord">Loading...</span>
+              <span id="cardMeta" class="card-meta"></span>
+            </div>
+
+            <div class="flashcard-section">
+              <h3>Turkish meaning</h3>
+              <p id="cardMeaning" class="card-text card-hidden">
+                <!-- filled by JS -->
+              </p>
+              <button id="toggleMeaningBtn" class="secondary-btn small-btn">
+                Show meaning
+              </button>
+            </div>
+
+            <div class="flashcard-section">
+              <h3>Example sentence</h3>
+              <p id="cardExampleEn" class="card-text">
+                <!-- filled by JS -->
+              </p>
+              <p
+                id="cardExampleTr"
+                class="card-text card-muted card-hidden"
+              ></p>
+              <button id="toggleExampleBtn" class="secondary-btn small-btn">
+                Show Turkish translation
+              </button>
+            </div>
+
+            <div class="flashcard-actions">
+              <button id="unknownBtn" class="ghost-btn">
+                I don't know this
+              </button>
+              <button id="knownBtn" class="primary-btn">
+                I know this
+              </button>
+            </div>
+
+            <div class="flashcard-footer">
+              <button id="prevBtn" class="icon-btn" title="Previous word">
+                ◀
+              </button>
+              <span id="cardPosition" class="muted"></span>
+              <button id="nextBtn" class="icon-btn" title="Next word">
+                ▶
+              </button>
+            </div>
+          </div>
+
+          <p class="hint">
+            Your <strong>known words</strong> are saved in your browser (localStorage).
+            You can close and come back later.
+          </p>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>
+          When this site is hosted on a static service like GitHub Pages, it
+          reads <code>vocabulary.xlsx</code> directly from the same folder. If
+          you open <code>index.html</code> directly from your disk, some
+          browsers may block access to the Excel file.
+        </span>
+      </footer>
+    </div>
+
+    <!-- SheetJS to read Excel file in the browser -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
+
